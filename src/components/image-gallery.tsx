@@ -9,6 +9,7 @@ interface ImageGalleryProps {
   productName: string;
   colorName?: string;
   colorHex?: string;
+  badge?: "new" | "new-color" | "bestseller" | "sale";
 }
 
 /* Generate gradient placeholders that look intentional */
@@ -20,7 +21,14 @@ function hasRealImage(src: string): boolean {
   return src.startsWith("/images/");
 }
 
-export function ImageGallery({ images, productName, colorName, colorHex = "#8a7d6b" }: ImageGalleryProps) {
+const badgeConfig = {
+  "new": { label: "NEW", className: "bg-charcoal text-white" },
+  "new-color": { label: "NEW COLOR", className: "bg-charcoal text-white" },
+  "bestseller": { label: "BESTSELLER", className: "bg-amber-500 text-white" },
+  "sale": { label: "PROMO", className: "bg-red-500 text-white" },
+};
+
+export function ImageGallery({ images, productName, colorName, colorHex = "#8a7d6b", badge }: ImageGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isZooming, setIsZooming] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
@@ -38,15 +46,23 @@ export function ImageGallery({ images, productName, colorName, colorHex = "#8a7d
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Main image — larger and more prominent, with zoom on hover */}
+      {/* Main image */}
       <div
         ref={mainRef}
-        className="relative aspect-square overflow-hidden cursor-zoom-in"
+        className="relative w-full aspect-square overflow-hidden cursor-zoom-in group"
         onMouseEnter={() => setIsZooming(true)}
         onMouseLeave={() => setIsZooming(false)}
         onMouseMove={handleMouseMove}
         style={{ background: galleryGradient(colorHex) }}
       >
+        {badge && (
+          <div className={cn(
+            "absolute top-4 left-4 z-10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest",
+            badgeConfig[badge].className
+          )}>
+            {badgeConfig[badge].label}
+          </div>
+        )}
         {hasRealImage(currentImage) ? (
           <div
             className="absolute inset-0 transition-transform duration-200 ease-out"
@@ -92,15 +108,15 @@ export function ImageGallery({ images, productName, colorName, colorHex = "#8a7d
         )}
       </div>
 
-      {/* Thumbnail strip */}
+      {/* Thumbnail strip — below main image */}
       {images.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto">
+        <div className="flex gap-2">
           {images.map((image, index) => (
             <button
               key={image}
               onClick={() => setSelectedIndex(index)}
               className={cn(
-                "flex-shrink-0 w-16 h-16 md:w-20 md:h-20 overflow-hidden border-2 transition-colors",
+                "flex-shrink-0 w-14 h-14 overflow-hidden border-2 transition-colors",
                 selectedIndex === index
                   ? "border-charcoal"
                   : "border-transparent hover:border-warm-gray/40"
@@ -111,8 +127,8 @@ export function ImageGallery({ images, productName, colorName, colorHex = "#8a7d
                 <Image
                   src={image}
                   alt={`${productName} thumbnail ${index + 1}`}
-                  width={80}
-                  height={80}
+                  width={56}
+                  height={56}
                   className="w-full h-full object-cover"
                 />
               ) : (
@@ -120,10 +136,7 @@ export function ImageGallery({ images, productName, colorName, colorHex = "#8a7d
                   <div className="relative w-3/5 h-2/5">
                     <div
                       className="absolute inset-0 rounded-[50%] opacity-60"
-                      style={{
-                        background: `${colorHex}66`,
-                        transform: "rotate(-8deg) scaleX(1.4)",
-                      }}
+                      style={{ background: `${colorHex}66`, transform: "rotate(-8deg) scaleX(1.4)" }}
                     />
                   </div>
                 </div>

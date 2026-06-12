@@ -3502,6 +3502,13 @@ export function getRelatedProducts(product: Product, limit = 8): Product[] {
     .slice(0, limit);
 }
 
+export function getComplementaryProducts(product: Product, limit = 6): Product[] {
+  const opposite = product.productCategory === "shoes" ? "apparel" : "shoes";
+  return products
+    .filter((p) => p.id !== product.id && p.category === product.category && p.productCategory === opposite)
+    .slice(0, limit);
+}
+
 export function getProductsBySeller(sellerSlug: string): Product[] {
   const seller = getSeller(sellerSlug);
   if (!seller) return [];

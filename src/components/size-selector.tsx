@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Ruler } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface SizeSelectorProps {
@@ -10,50 +10,29 @@ interface SizeSelectorProps {
 }
 
 export function SizeSelector({ sizes, selectedSize, onSelect }: SizeSelectorProps) {
-  const [sizeType, setSizeType] = useState<"men" | "women">("men");
-
   return (
     <div>
-      {/* Tab toggle */}
-      <div className="flex border-b border-border mb-4">
-        <button
-          onClick={() => setSizeType("men")}
-          className={cn(
-            "text-[12px] font-medium uppercase tracking-[0.5px] pb-2 mr-6 border-b-2 transition-colors",
-            sizeType === "men"
-              ? "border-charcoal text-charcoal"
-              : "border-transparent text-warm-gray hover:text-charcoal"
-          )}
-        >
-          {"MEN'S SIZES"}
-        </button>
-        <button
-          onClick={() => setSizeType("women")}
-          className={cn(
-            "text-[12px] font-medium uppercase tracking-[0.5px] pb-2 border-b-2 transition-colors",
-            sizeType === "women"
-              ? "border-charcoal text-charcoal"
-              : "border-transparent text-warm-gray hover:text-charcoal"
-          )}
-        >
-          {"WOMEN'S SIZES"}
+      <div className="flex items-center justify-between mb-3">
+        <span className="text-[13px] font-medium text-charcoal uppercase tracking-[0.5px]">Select Size</span>
+        <button className="flex items-center gap-1 text-[12px] text-warm-gray underline hover:text-charcoal transition-colors">
+          <Ruler className="w-3.5 h-3.5" />
+          Size Guide
         </button>
       </div>
 
-      {/* Size grid — cleaner pills */}
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${sizes.length}, 1fr)` }}>
         {sizes.map((size) => (
           <button
             key={size}
             onClick={() => onSelect(size)}
             className={cn(
-              "py-2.5 text-[13px] font-medium rounded-sm transition-all",
+              "h-10 text-[12px] font-medium rounded-sm transition-all",
               selectedSize === size
                 ? "bg-charcoal text-white"
                 : "bg-white border border-border text-charcoal hover:border-charcoal"
             )}
           >
-            {sizeType === "women" ? size : size}
+            {size}
           </button>
         ))}
       </div>

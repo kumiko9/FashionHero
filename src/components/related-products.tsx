@@ -7,9 +7,10 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
 
 interface RelatedProductsProps {
   products: Product[];
+  title?: string;
 }
 
-export function RelatedProducts({ products }: RelatedProductsProps) {
+export function RelatedProducts({ products, title = "You May Also Like" }: RelatedProductsProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   function scroll(direction: "left" | "right") {
@@ -24,9 +25,10 @@ export function RelatedProducts({ products }: RelatedProductsProps) {
   if (products.length === 0) return null;
 
   return (
-    <section className="py-12">
+    <section className="py-16 bg-white w-full">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-medium text-charcoal">You May Also Like</h2>
+        <h2 className="text-lg font-medium text-charcoal">{title}</h2>
         <div className="flex gap-2">
           <button
             onClick={() => scroll("left")}
@@ -57,6 +59,7 @@ export function RelatedProducts({ products }: RelatedProductsProps) {
             <ProductCard product={product} />
           </div>
         ))}
+      </div>
       </div>
     </section>
   );
